@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café 季庵</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#241e1b;--bg2:#1c1714;--paper:#f3ece2;--card:#fbf8f3;--ink:#efe6d8;--sub:#cfc2b1;--mute:#a8988a;--gold:#e6c995;--brass:#8a6532;--dark:#2b2421;--line:rgba(230,201,149,.24)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.9 'Zen Kaku Gothic New',sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Shippori Mincho',serif;font-weight:600;letter-spacing:.08em;margin:0}
+a{color:var(--gold)}a:hover{color:#f6e3bd}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,20px)}
+.en{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:var(--gold);margin:0 0 10px}
+.ph{background:repeating-linear-gradient(135deg,#3a302b 0 14px,#342b27 14px 28px);display:flex;align-items:flex-end;padding:14px;font-size:12px;color:var(--mute);letter-spacing:.08em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 32px;border-radius:2px;font-weight:700;font-size:15px;letter-spacing:.08em;text-decoration:none;cursor:pointer;border:1px solid var(--gold);background:var(--gold);color:#241e1b;font-family:inherit}
+.btn.ghost{background:none;color:var(--gold);font-weight:500}.btn:hover{filter:brightness(1.08)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+[data-view]{display:none}[data-view].on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{position:sticky;top:0;z-index:20;background:rgba(36,30,27,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 28px;padding-block:14px}
+.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink)}
+.logo b{font-family:'Shippori Mincho',serif;font-size:26px;letter-spacing:.18em}
+.nav{display:flex;flex-wrap:wrap;gap:0 24px;font-size:14px;letter-spacing:.06em}
+.nav a{color:var(--ink);text-decoration:none;padding:10px 0;border-bottom:1px solid transparent}
+.nav a:hover,.nav a.cur{color:var(--gold);border-color:var(--gold)}
+@media(max-width:600px){.nav{gap:0 16px;font-size:13px}.logo b{font-size:22px}}
+</style>
+<header class="hd"><div class="wrap">
+<a class="logo" href="#about"><span class="en" style="margin:0;font-size:19px">Café</span><b>季庵</b></a>
+<nav class="nav" aria-label="メインメニュー">
+<a href="#about">季庵とは</a><a href="#shop">オンラインショップ</a><a href="#menu">店舗・メニュー</a><a href="#support">出店支援</a><a href="#contact">お問合せ</a>
+</nav>
+</div></header>
+
+<main>
+<!-- 季庵とは -->
+<style>
+.hero{position:relative;min-height:540px;display:flex;align-items:flex-end}
+.hero .ph{position:absolute;inset:0;align-items:flex-start;justify-content:flex-end;padding:20px 32px}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,30,27,0) 30%,rgba(36,30,27,.94))}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:64px}
+.hero h1{font-size:clamp(32px,5vw,58px);line-height:1.45}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:48px 72px;align-items:center}
+.sec{padding:104px 0}.sec h2{font-size:clamp(26px,3vw,34px);line-height:1.5;margin-bottom:28px}
+.body p{margin:0 0 18px;color:#ddd2c3;line-height:2.1}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.pills span{border:1px solid rgba(230,201,149,.5);border-radius:99px;padding:6px 16px;font-size:13px;color:var(--gold)}
+.light{background:var(--paper);color:var(--dark)}.light .en{color:var(--brass)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
+.card{background:var(--card);border-radius:4px;overflow:hidden}
+.card .ph{aspect-ratio:3/2}.card div.t{padding:28px 26px 32px}
+.card .no{font-family:'Cormorant Garamond',serif;font-size:32px;line-height:1;color:var(--brass);margin:0 0 12px}
+.card h3{font-size:20px;line-height:1.6;margin-bottom:14px}.card p{margin:0;font-size:15px;line-height:2;color:#4a3f37}
+.defs{list-style:none;margin:0;padding:0}
+.defs li{display:flex;gap:22px;padding:26px 0;border-top:1px solid var(--line)}.defs li:last-child{border-bottom:1px solid var(--line)}
+.defs .n{font-family:'Cormorant Garamond',serif;font-size:28px;line-height:1.2;color:var(--gold);flex:none;width:30px}
+.defs h3{font-size:18px;margin-bottom:8px}.defs p,.defs ul{margin:0;font-size:15px;color:var(--sub)}.defs ul{padding-left:1.2em;margin-top:10px;font-size:14px;color:#bfb19f}
+.cta{background:var(--bg2);border-top:1px solid var(--line);text-align:center;padding:88px 0}
+.cta h2{font-size:clamp(24px,3vw,30px);line-height:1.6;margin-bottom:14px}
+.cta p{max-width:520px;margin:0 auto 32px;color:var(--sub);font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+</style>
+<section data-view="about">
+<div class="hero"><div class="ph">PHOTO｜店内写真</div>
+<div class="wrap"><p style="margin:0 0 16px;font-size:13px;letter-spacing:.3em;color:var(--gold)">大阪・樟葉のスペシャルティコーヒー</p>
+<h1>一杯のおいしさは、<br>豆選びから始まる。</h1>
+<p style="margin:22px 0 0;max-width:560px;color:#d9cdbd">ニュークロップだけを自家焙煎。コーヒーに合わせて仕立てた自家製スイーツと一緒に、季庵でしか味わえない時間を。</p></div></div>
+
+<div class="wrap sec"><div class="two">
+<div class="body"><p class="en">About</p><h2>季庵について</h2>
+<p>オープン当初から「スペシャルティコーヒー」にこだわり、本当に美味しいニュークロップのみを長年の経験と技術を元に焙煎し、地域のコーヒーファンの方々へお届けして参りました。</p>
+<p>カフェでご提供しているスイーツ等もコーヒーに合う味を研究し、季庵でしか食べることのできない、自家製のものをご用意しております。</p>
+<p>大阪、樟葉の地から、皆さまにとって最高のコーヒーをご提供するため、一歩ずつ発展と拡大をしてまいります。</p>
+<div class="pills"><span>ニュークロップのみ使用</span><span>自家焙煎</span><span>自家製スイーツ</span></div></div>
+<div class="ph" style="aspect-ratio:4/5;border-radius:4px">PHOTO｜店舗写真（棚・豆の陳列）</div>
+</div></div>
+
+<div class="light"><div class="wrap sec">
+<div style="text-align:center;margin-bottom:56px"><p class="en">Our Beans</p><h2 style="margin-bottom:14px">豆へのこだわり</h2><p style="margin:0;color:#5b4f46;font-size:15px">産地から一杯になるまで。季庵が指定豆にこだわる3つの理由。</p></div>
+<div class="cards">
+<article class="card"><div class="ph">PHOTO｜コーヒー豆</div><div class="t"><p class="no">01</p><h3>デッドビーンズを<br>含まない指定豆</h3><p>季庵の指定豆はデッドビーンズを含みません。そのため、生豆の段階におけるハンドピックが不要です。</p></div></article>
+<article class="card"><div class="ph">PHOTO｜コンテナ船・輸送</div><div class="t"><p class="no">02</p><h3>定温管理と<br>エアコン付きコンテナ輸送</h3><p>日本に届くまでの海上輸送は約二か月。長期間のコンテナ輸送は生豆にとって過酷で、カビや劣化が起こりえます。季庵の指定豆は定温倉庫で保管し、エアコン付きコンテナで運ぶことでダメージを最小限におさえています。</p></div></article>
+<article class="card"><div class="ph">PHOTO｜ジャマイカ政府の証明書</div><div class="t"><p class="no">03</p><h3>ジャマイカ政府が証明する<br>ブルーマウンテンNo.1</h3><p>ジャマイカで一番良いとされる農園で栽培されたブルーマウンテンNo.1を、季庵に卸していることを示すジャマイカ政府の正式な証明書があります。</p></div></article>
+</div></div></div>
+
+<div class="wrap sec"><div class="two" style="align-items:start">
+<div><p class="en">Specialty Coffee</p><h2>スペシャルティ<br>コーヒーとは</h2>
+<p style="color:var(--sub);font-size:15px;margin:0 0 24px">日本スペシャルティコーヒー協会（SCAJ）は、スペシャルティコーヒーを次のように定義しています。</p>
+<p class="en" style="font-size:30px">From Seed to Cup</p></div>
+<ol class="defs">
+<li><span class="n">1</span><div><h3>飲む人が「美味しい」と満足できること</h3><p>消費者（コーヒーを飲む人）の手に持つカップの中のコーヒーの液体の風味が素晴らしい美味しさであり、消費者が美味しいと評価して満足するコーヒーであること。</p></div></li>
+<li><span class="n">2</span><div><h3>際立つ風味、明るい酸味、甘い余韻</h3><p>風味の素晴らしいコーヒーの美味しさとは、際立つ印象的な風味特性があり、爽やかな明るい酸味特性があり、持続するコーヒー感が甘さの感覚で消えていくこと。</p></div></li>
+<li><span class="n">3</span><div><h3>豆からカップまで一貫した品質管理</h3><p>コーヒーの豆（種子）からカップまでの総ての段階において、一貫した体制・工程で品質管理が徹底していること。</p>
+<ul><li>生産国で栽培管理・収穫・生産処理・選別・品質管理が適正になされ、欠点豆の混入が極めて少ない生豆であること</li><li>適切な輸送と保管により、劣化のない状態で焙煎された、欠点豆の混入が見られない焙煎豆であること</li><li>適切な抽出がなされ、カップに生産地の特徴的な素晴らしい風味特性が表現されること</li></ul></div></li>
+</ol>
+</div></div>
+
+<div class="cta"><div class="wrap"><h2>季庵のコーヒーを、ご自宅でも。</h2><p>店頭と同じ自家焙煎の豆を、オンラインでお届けします。</p>
+<div class="row"><a class="btn" href="#shop">オンラインショップへ</a><a class="btn ghost" href="#menu">店舗・メニューを見る</a></div></div></div>
+</section>
+
+<!-- オンラインショップ -->
+<style>
+.pagehead{padding:72px 0 40px;border-bottom:1px solid var(--line)}
+.pagehead h1{font-size:clamp(28px,4vw,42px);line-height:1.4}
+.pagehead p.lead{margin:14px 0 0;color:var(--sub);max-width:640px}
+.notice{display:inline-flex;gap:10px;align-items:center;margin-top:20px;padding:8px 16px;border:1px solid var(--line);border-radius:99px;font-size:14px;color:var(--gold)}
+.filters{display:flex;flex-wrap:wrap;gap:20px 36px;padding:28px 0}
+.fg{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fg>span{font-size:13px;color:var(--mute);margin-right:6px}
+.chip{min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#241e1b;font-weight:700}
+.count{font-size:13px;color:var(--mute);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:24px;padding-bottom:96px}
+.item{display:flex;flex-direction:column;text-align:left;background:#2d2622;border:1px solid rgba(230,201,149,.12);border-radius:4px;padding:0;color:var(--ink);font:inherit;cursor:pointer;overflow:hidden;transition:border-color .2s,transform .2s}
+.item:hover{border-color:rgba(230,201,149,.5);transform:translateY(-2px)}
+.bag{aspect-ratio:1;background:radial-gradient(circle at 50% 38%,#4a3d35,#2f2723 70%);display:grid;place-items:center;position:relative}
+.bag i{width:56%;aspect-ratio:3/4;background:#c9ab7e;border-radius:6px 6px 3px 3px;box-shadow:0 14px 24px rgba(0,0,0,.35),inset 0 -10px 0 rgba(0,0,0,.06);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px;font-style:normal;color:#3a2c21;text-align:center}
+.bag i b{font-family:'Shippori Mincho',serif;font-size:15px;line-height:1.4;letter-spacing:.04em}
+.bag i small{font-size:10px;letter-spacing:.2em}
+.bag .so{position:absolute;top:12px;left:12px;background:#6b5d52;color:#fff;font-size:11px;padding:2px 10px;border-radius:2px;letter-spacing:.1em}
+.item .t{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.item h3{font-size:16px;line-height:1.55;letter-spacing:.04em}
+.item .d{font-size:13px;line-height:1.8;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px}
+.price{font-family:'Cormorant Garamond',serif;font-size:22px;white-space:nowrap}
+.roast{display:flex;gap:3px;align-items:center;font-size:11px;color:var(--mute)}
+.roast em{width:8px;height:8px;border-radius:50%;border:1px solid #8b6f4e;display:block}.roast em.f{background:#b8895a;border-color:#b8895a}
+.empty{padding:60px 0;text-align:center;color:var(--mute)}
+dialog{max-width:640px;width:calc(100% - 32px);border:0;border-radius:6px;padding:0;background:var(--card);color:var(--dark)}
+dialog::backdrop{background:rgba(15,11,9,.7)}
+.dl{padding:32px clamp(20px,4vw,40px) 36px;font-size:15px;line-height:2}
+.dl h3{font-size:22px;line-height:1.5;margin:6px 0 8px}
+.dl .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font-size:24px;cursor:pointer;color:var(--dark)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 22px}.tags span{font-size:12px;background:#efe6d8;color:#5b4f46;padding:2px 10px;border-radius:99px}
+</style>
+<section data-view="shop">
+<div class="wrap">
+<div class="pagehead"><p class="en">Online Shop</p><h1>オンラインショップ</h1>
+<p class="lead">季庵で焙煎したスペシャルティコーヒーをご自宅へ。すべて100gからお求めいただけます。</p>
+<p class="notice">¥4,000（税込）以上のお買い上げで送料無料</p></div>
+<div class="filters">
+<div class="fg" id="fType"><span>種類</span></div>
+<div class="fg" id="fRoast"><span>焙煎度</span></div>
+<div class="fg" id="fPrice"><span>価格</span></div>
+</div>
+<p class="count" id="count" aria-live="polite"></p>
+<div class="grid" id="grid"></div>
+</div>
+<dialog id="dlg"><div class="dl" id="dlBody"></div></dialog>
+</section>
+
+<!-- 店舗・メニュー -->
+<style>
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:48px 0 0}
+.info div{background:var(--bg);padding:26px 24px}
+.info h3{font-size:14px;color:var(--gold);letter-spacing:.14em;margin-bottom:10px}
+.info p{margin:0;font-size:15px;line-height:1.9}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;font-size:15px}.hours dt{color:var(--mute)}.hours dd{margin:0;white-space:nowrap}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px;padding:64px 0}
+.mbox{background:var(--card);color:var(--dark);border-radius:4px;padding:32px clamp(20px,3vw,36px)}
+.mbox h2{font-size:24px;margin-bottom:4px}.mbox .time{font-size:13px;color:var(--brass);margin:0 0 18px;letter-spacing:.06em}
+.mbox ul{list-style:none;margin:0;padding:0}.mbox li{padding:10px 0;border-bottom:1px dashed #d9ccb9;font-size:15px;display:flex;justify-content:space-between;gap:12px}
+.mbox li b{font-weight:500}.mbox li span{white-space:nowrap;color:#5b4f46}
+.mbox h4{font-family:'Shippori Mincho',serif;font-size:15px;margin:22px 0 4px;color:var(--brass)}
+.mbox .note{font-size:13px;color:#6b5d52;margin:12px 0 0}
+.week{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:12px;margin:20px 0}
+.day{border:1px solid var(--line);border-radius:4px;padding:16px}
+.day b{display:block;font-family:'Shippori Mincho',serif;font-size:22px;color:var(--gold)}
+.day p{margin:6px 0 0;font-size:14px;line-height:1.7}.day span{font-size:12px;color:var(--mute)}
+.reg{columns:2 260px;column-gap:40px;margin:0;padding:0;list-style:none}.reg li{break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+</style>
+<section data-view="menu">
+<div class="wrap">
+<div class="pagehead"><p class="en">Shop &amp; Menu</p><h1>店舗・メニュー</h1>
+<p class="lead">朝8時から営業。モーニング、ランチ、自家製スイーツと、季庵の焙煎したてのコーヒーをどうぞ。</p></div>
+<div class="two" style="margin-top:48px">
+<div class="ph" style="aspect-ratio:3/2;border-radius:4px">PHOTO｜店舗外観</div>
+<div class="ph" style="aspect-ratio:3/2;border-radius:4px">PHOTO｜店内・カウンター</div>
+</div>
+<div class="info">
+<div><h3>住所</h3><p>〒573-1111<br>大阪府枚方市楠葉朝日2-12-6</p><p style="margin-top:10px"><a href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%BA%9C%E6%9E%9A%E6%96%B9%E5%B8%82%E6%A5%A0%E8%91%89%E6%9C%9D%E6%97%A52-12-6">Googleマップで開く</a></p></div>
+<div><h3>アクセス</h3><p>電車：京阪「樟葉」駅より徒歩約13分<br>バス：樟葉駅より約3分「あさひ」下車<br>車：駐車場あり</p></div>
+<div><h3>営業時間</h3><dl class="hours"><dt>OPEN</dt><dd>8:00</dd><dt>モーニング</dt><dd>8:00〜11:00</dd><dt>ラストオーダー</dt><dd>17:00</dd><dt>CLOSE</dt><dd>17:30</dd></dl><p style="margin-top:8px;color:var(--gold)">定休日：月曜日</p></div>
+<div><h3>お電話</h3><p style="font-family:'Cormorant Garamond',serif;font-size:26px"><a href="tel:0728553919" style="text-decoration:none">072-855-3919</a></p><p style="font-size:13px;color:var(--mute)">各種カード・電子マネーご利用いただけます</p></div>
+</div>
+
+<div class="mgrid">
+<div class="mbox"><p class="en" style="color:var(--brass)">Morning</p><h2>モーニング</h2><p class="time">8:00〜11:00</p>
+<ul><li><b>トースト各種</b></li><li><b>小山パン</b></li><li><b>ホットドッグ</b></li><li><b>サラダ（自家製ヨーグルト付）</b></li></ul>
+<h4>ドリンク</h4>
+<ul><li><b>コーヒー</b><span>580円</span></li></ul>
+<p class="note">季庵ブレンド／ストロングブレンド／メロウブレンド（各スペシャルティ）／日替りコーヒー</p>
+<ul style="margin-top:8px"><li><b>紅茶（ミルクティー／レモンティー）</b><span>600円</span></li></ul>
+<p class="note">価格はすべて税込です。</p></div>
+
+<div class="mbox"><p class="en" style="color:var(--brass)">Lunch</p><h2>ランチ</h2><p class="time">11:30〜ラストオーダー</p>
+<ul><li><b>若鶏のトマト煮込みランチ</b></li><li><b>ハッシュドオムライス</b></li></ul>
+<h4>コーヒー付ランチ</h4>
+<ul><li><b>ドッグセット</b></li><li><b>シナモントーストセット</b></li><li><b>ピザトーストセット</b></li><li><b>ハムトースト</b></li><li><b>エッグトースト</b></li></ul>
+<p class="note">※デザートの内容は日によって変わります。</p>
+<h4>スイーツ</h4><p class="note" style="margin-top:0">コーヒーに合わせて研究した、自家製スイーツをご用意しています。</p></div>
+</div>
+
+<div style="padding-bottom:40px"><p class="en">Coffee of the Day</p><h2 style="font-size:clamp(24px,3vw,30px)">日替りコーヒー</h2>
+<p style="color:var(--sub);margin:12px 0 0;font-size:15px">曜日・日付限定で、対象のコーヒーが<b style="color:var(--gold)">税込580円</b>になります。（　）内は通常価格です。</p>
+<div class="week" id="week"></div></div>
+
+<div style="padding-bottom:104px"><p class="en">Regular Menu</p><h2 style="font-size:clamp(24px,3vw,30px);margin-bottom:20px">レギュラーメニュー</h2>
+<ul class="reg">
+<li>各種ブレンドコーヒー</li><li>オーガニックコーヒー／ディカフェオーガニックコーヒー</li>
+<li>アインシュペンナー／カフェオレ／カフェラテ／キャラメルラテ</li><li>カプチーノ／コーヒーフロート／モカジャバ</li>
+<li>エスプレッソアイス／カフェシェイク</li><li>各種紅茶（Ronnefeldt、ムジカ）／チャイ</li>
+<li>ココア／シナモンココア／ココアフロート</li><li>ミックスジュース／各種フルーツジュース</li>
+<li>レモンスカッシュ／抹茶ラテ</li></ul></div>
+</div>
+</section>
+
+<!-- 出店支援 -->
+<style>
+.shops{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px;margin:24px 0 64px}
+.shop{border:1px solid var(--line);border-radius:4px;padding:24px}
+.shop h3{font-size:18px;margin-bottom:10px}.shop p{margin:0;font-size:14px;color:var(--sub);line-height:1.8}.shop a{white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px;margin:28px 0 0}
+.steps div{background:var(--card);color:var(--dark);border-radius:4px;padding:26px 24px}.steps h3{font-size:18px;margin-bottom:8px}.steps p{margin:0;font-size:14px;color:#4a3f37}
+</style>
+<section data-view="support">
+<div class="wrap">
+<div class="pagehead"><p class="en">Support</p><h1>新規出店／季庵商品のお取り扱い</h1>
+<p class="lead">季庵では、カフェの新規出店や、季庵のコーヒー豆のお取り扱いをサポートしています。スタッフの独立や、研修を経て開業されたお店が各地で営業しています。</p></div>
+<div class="steps">
+<div><h3>新規出店のサポート</h3><p>カフェの開業を目指す方へ。季庵での実績をもとにサポートします。</p></div>
+<div><h3>研修の受け入れ</h3><p>開業前の研修店舗としての受け入れ実績があります。</p></div>
+<div><h3>季庵商品のお取り扱い</h3><p>季庵で焙煎したコーヒー豆を、お店でお使いいただけます。</p></div>
+</div>
+
+<h2 style="font-size:clamp(22px,3vw,28px);margin-top:72px">スタッフ独立店舗</h2>
+<div class="shops" id="indep"></div>
+<h2 style="font-size:clamp(22px,3vw,28px)">研修店舗</h2>
+<div class="shops" id="train"></div>
+</div>
+<div class="cta"><div class="wrap"><h2>出店・お取り扱いのご相談</h2><p>まずはお気軽にお問い合わせください。</p>
+<div class="row"><a class="btn" href="#contact">お問い合わせへ</a></div></div></div>
+</section>
+
+<!-- お問合せ -->
+<style>
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;margin:48px 0 104px}
+.way{background:var(--card);color:var(--dark);border-radius:4px;padding:32px 28px;display:flex;flex-direction:column;gap:10px}
+.way h2{font-size:20px}.way p{margin:0;font-size:14px;color:#4a3f37}.way .btn{margin-top:auto;align-self:flex-start}
+.way .big{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--dark)}
+</style>
+<section data-view="contact">
+<div class="wrap">
+<div class="pagehead"><p class="en">Contact</p><h1>お問合せ</h1>
+<p class="lead">商品・ご注文、出店支援、お取り扱いについてのご相談はこちらから。</p></div>
+<div class="ways">
+<div class="way"><h2>フォームで問い合わせる</h2><p>オンラインショップの問い合わせフォームから送信いただけます。</p><a class="btn" href="https://thebase.com/inquiry/cafegian-official-ec">お問い合わせフォーム</a></div>
+<div class="way"><h2>お電話で</h2><p class="big">072-855-3919</p><p>営業時間 8:00〜17:30（月曜定休）</p><a class="btn ghost" style="color:var(--brass);border-color:var(--brass)" href="tel:0728553919">電話をかける</a></div>
+<div class="way"><h2>SNSで</h2><p>新しい豆や日替りの情報はInstagramとLINEでお知らせしています。</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:auto"><a class="btn" href="https://www.instagram.com/cafe_gian/">Instagram</a><a class="btn ghost" style="color:var(--brass);border-color:var(--brass)" href="https://line.me/R/ti/p/%40116yzojq">LINE公式</a></div></div>
+</div>
+</div>
+</section>
+</main>
+
+<style>
+.ft{background:var(--bg2);border-top:1px solid var(--line);padding:40px 0;font-size:13px;color:var(--mute)}
+.ft .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
+.ft nav{display:flex;flex-wrap:wrap;gap:4px 24px}.ft a{color:var(--mute);text-decoration:none;padding:8px 0}.ft a:hover{color:var(--gold)}
+.ft .sns{display:flex;gap:4px}.ft .sns a{width:44px;height:44px;display:grid;place-items:center;color:var(--ink);padding:0}
+</style>
+<footer class="ft"><div class="wrap">
+<div><b style="font-family:'Shippori Mincho',serif;font-size:18px;color:var(--ink);letter-spacing:.16em">季庵</b><br>大阪府枚方市楠葉朝日2-12-6　月曜定休</div>
+<nav aria-label="フッター"><a href="#about">季庵とは</a><a href="#shop">オンラインショップ</a><a href="#menu">店舗・メニュー</a><a href="#support">出店支援</a><a href="#contact">お問合せ</a><a href="https://cafegian.official.ec/privacy">プライバシーポリシー</a><a href="https://cafegian.official.ec/law">特定商取引法に基づく表記</a></nav>
+<div class="sns">
+<a href="https://www.instagram.com/cafe_gian/" aria-label="Instagram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+<a href="https://line.me/R/ti/p/%40116yzojq" aria-label="LINE公式アカウント"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 4C7 4 3 7.2 3 11.2c0 3.5 3.1 6.4 7.3 7l-.6 2.6 3.4-2.5c4.7-.4 7.9-3.4 7.9-7.1C21 7.2 17 4 12 4z"/></svg></a>
+</div>
+</div></footer>
+
+<script>
+{
+const B='https://cafegian.official.ec/items/';
+const farm={
+gu:'年間降雨量の少ないアンティグア地方は山に囲まれた盆地で、日中の温度差が極めて大きいことで知られています。同農園はアカテナンゴ火山の麓に位置し、肥沃で柔らかい火山土壌とフエーゴ火山の地熱の影響により、標高2100mまでコーヒー栽培を可能とする稀にみる農園です。',
+co:'アンデス東部の小さな村で栽培されており、豆は深緑色に輝き、昔ながらの精製でじっくり天日乾燥されます。',
+ki:'キリマンジャロにあるモンデュル農園は1931年、イタリア人によって設立されました。火山灰層と腐葉土を含む土壌で構成され、コーヒー栽培に最も適した環境をもっています。そんなアフリカの大地が生んだ最高傑作が＜Tanzania estate Mondul AA＞です。',
+ma:'インドネシア・スマトラ島、アチェ特別州ラウトタワール湖周辺のタケンゴン地域は、世界でも有数のスペシャルティコーヒー「マンデリントバ・ブルー」の産地です。品質に定評のある輸出業者「パワニ社」と、厳選された原料を仕上げの段階でさらにスクリーン選別・ハンドピックしています。',
+br:'サントス ノーブレ S18。「ノーブレ」の元となるNOBREZA（ノブレーザ）は＜貴族・高貴＞という意味。良質なコーヒー豆の産地として知られるモジアナ・ミナス地区から特別に厳選された原料を、専属カップテイスターが安定した味に保っています。',
+pa:'セラード・シャバドン地区の、日照条件の優れたカルデラ湖北の斜面の農園を特別指定しています。精製法はエコウォッシュトです。',
+mo:'モカコーヒーは世界中で愛されていますが、輸入が制限され入手の難しい豆です。イエメンの地方で採れたコーヒー豆を、小さな港町「モカ港」から広めたことが名前の由来です。',
+bm:'カリブ海のジャマイカは国土の多くが山脈で、東西に伸びる山脈の最高峰が世界的に有名なブルーマウンテン（標高2256m）。この山麓で栽培されるのが＜ブルーマウンテンコーヒー＞です。'};
+const P=[
+['季庵ブレンド','中煎り',780,'コロンビア、グァテマラをベースとした、まろやかさとコクのある季庵を代表するブレンドです。','',66091634,['ブレンド']],
+['ストロングブレンド','深煎り',800,'マンデリン、コロンビアをベースとした苦味とコクの味わい深いブレンドです。','',66091459,['ブレンド']],
+['クラシックマイルドブレンド','中深煎り',830,'昔ながらの香ばしい味わいです。ストロングブレンドと季庵ブレンドの中間ほどの煎りで仕上げています。','',66091603,['ブレンド']],
+['ブルーマウンテンブレンド','浅中煎り',1350,'ブルーマウンテンNo.1の最高級の香りと、季庵ブレンドがもつまろやかなコクをあわせたブレンドです。','',66092090,['ブレンド']],
+['メロウブレンド','浅煎り',750,'ブラジルサントス、エクアドルをベースとした、口当たりのやさしいブレンドです。','',66091769,['ブレンド']],
+['モカブレンド','浅中煎り',900,'ワインのように芳醇なモカマタリ独特の風味と、やさしい口当たりのメロウブレンドを合わせました。','',66092115,['ブレンド']],
+['エスプレッソブレンド','深煎り',800,'しっかりした苦味と奥深い香りが特徴の大人のブレンドです。','',66092246,['ブレンド']],
+['グァテマラ','中煎り',830,'火山の清流に育まれた「柔らかな酸味・スイートな香り・フローラルな風味」が女性に人気！','gu',66142214,['グァテマラ産']],
+['コロンビア','中煎り',830,'「ソフトな甘味と酸味」を兼ね合わせたクリーンなテイスト！まろやかな口当たりをお楽しみいただける中煎りです。','co',64513286,['コロンビア共和国産']],
+['コロンビア','深煎り',830,'「ソフトな甘味と酸味」を兼ね合わせたクリーンなテイスト！深煎りすることで、コクや苦味を引き立てています。','co',66079257,['コロンビア共和国産']],
+['キリマンジャロ','中煎り',830,'柑橘類のような甘酸っぱさを感じさせる酸味が特徴。中煎りにすることで渋みと程よいバランスに仕上げています。','ki',66090242,['タンザニア産']],
+['マンデリン','深煎り',830,'野性的で独特な香りがスパイシーなチョコレートのよう！？深煎りの苦味が、さらにこの個性を引き立てています。','ma',64513308,['インドネシア産']],
+['マンデリン','浅煎り',830,'野性的で独特な香りがスパイシーなチョコレートのよう！？浅煎りにすることで、まろやかな風味に仕上げています。','ma',64513335,['インドネシア産']],
+['ブラジルトミオフクダ','中煎り',830,'ボディ・酸味に優れ甘味を伴ったフルーティーな味わい！酸味を抑え、コクをもう少し感じたい方には中煎りがおすすめです。','br',64513361,['ブラジル産']],
+['ブラジルトミオフクダ','浅煎り',830,'ボディ・酸味に優れ甘味を伴ったフルーティーな味わい。酸味をより感じたい、そして苦味を抑えたい方には浅煎りをおすすめします！','br',66088739,['ブラジル産']],
+['パンタノ14の羊','中煎り',830,'甘みがあり、中煎りにすることでまろやかでとても飲みやすく仕上げています。アラビカ種のブルボン種とスマトラ種との交配による、最も伝統的なコーヒーの一つとされる品種です。','pa',66090381,['ブラジル産']],
+['パンタノ14の羊','深煎り',830,'甘みがあり、まろやかで飲みやすいコーヒー豆ですが、深煎りすることで苦味をしっかり感じるように仕上げています。アラビカ種のブルボン種とスマトラ種との交配による品種です。','pa',66090429,['ブラジル産']],
+['ケニアキリニャガ','深煎り',1000,'強いボディにフルーティーで豊潤なアロマを有し、雑味のないクリーンなカップクオリティの高い味わいです。','',66148561,['ケニア産']],
+['モカバニーマタル','中煎り',1100,'数少ないコーヒーの原種に近いイエメン共和国の宝物。独特な香りがよく、野生的な酸味と甘みのバランスが絶妙で、ワインのようなテイストです。','mo',66090834,['イエメン産']],
+['ブルーマウンテンNo.1','浅煎り',2400,'香り・ボディ・酸味の絶妙なバランスが特徴の「キング・オブ・コーヒー」。その堂々たる芳醇な味わいの後に残る、まろやかな甘みがコーヒー好きを魅了します。','bm',66090577,['ジャマイカ産']],
+['デカフェグアテマラ','中深煎り',930,'フローラルで複雑な甘味や酸味をそのままに、メキシコのマウンテンウォータープロセスでカフェイン除去された原料です。デカフェとは思えないほどの素晴らしい風味です。','',66148693,['デカフェ']],
+['エクアドルオーガニック','浅煎り',880,'優しいフレーバーと柔らかく包み込むようなまろやかさが特徴です。アンデス山脈の麓で自然環境と調和した伝統的な生産方法を守り、高品質のコーヒーが作られています。','',66090956,['エクアドル産','オーガニック']],
+['スペシャルアイス','深煎り',800,'香ばしい苦みと、後味のすっきりしたブレンドです。ホットでもしっかりとした飲みごたえですが、暑い日にアイスにしてお飲みいただくのもおすすめです。','',66092191,['ブレンド']],
+['季庵オリジナル ストレートコーヒー','',900,'飲みたいときにサッと手軽に季庵オリジナルのアイスコーヒーを。たっぷり氷を入れた大きめのグラスにストレートでお飲みください。無糖ですので、お好みでシロップやフレッシュを加えていただけます。1パックで約10杯分。内容量1000ml／賞味期限 発送日から4ヶ月以上／直射日光を避け冷暗所で保存（未開封）。','',64513410,['リキッド'],1]
+].map(([n,r,p,d,f,id,tags,so])=>({n,r,p,d,f,id,tags,so,kind:r?'コーヒー豆':'リキッド',lv:{'浅煎り':1,'浅中煎り':2,'中煎り':3,'中深煎り':4,'深煎り':5}[r]||0}));
+
+const yen=v=>'¥'+v.toLocaleString('ja-JP');
+const st={kind:'すべて',roast:'すべて',price:'すべて'};
+const prices={'すべて':()=>1,'〜¥999':p=>p<1000,'¥1,000〜¥1,999':p=>p>=1000&&p<2000,'¥2,000以上':p=>p>=2000};
+const opts={fType:['kind',['すべて','コーヒー豆','リキッド']],fRoast:['roast',['すべて','浅煎り','浅中煎り','中煎り','中深煎り','深煎り']],fPrice:['price',Object.keys(prices)]};
+const dots=lv=>lv?'<span class="roast" aria-label="焙煎度 5段階中'+lv+'">'+[1,2,3,4,5].map(i=>'<em class="'+(i<=lv?'f':'')+'"></em>').join('')+'</span>':'<span class="roast">1000ml</span>';
+const title=x=>x.n+(x.r?'<br><small style="font-size:12px;color:var(--mute);font-family:Zen Kaku Gothic New,sans-serif">スペシャルティ・'+x.r+'</small>':'');
+
+function chips(){for(const id in opts){const [k,list]=opts[id];document.getElementById(id).innerHTML='<span>'+document.getElementById(id).firstElementChild.textContent+'</span>'+list.map(v=>'<button class="chip" type="button" data-k="'+k+'" data-v="'+v+'" aria-pressed="'+(st[k]===v)+'">'+v+'</button>').join('')}}
+function render(){
+const L=P.filter(x=>(st.kind==='すべて'||x.kind===st.kind)&&(st.roast==='すべて'||x.r===st.roast)&&prices[st.price](x.p));
+document.getElementById('count').textContent=L.length+'件の商品';
+document.getElementById('grid').innerHTML=L.length?L.map(x=>'<button class="item" type="button" data-i="'+P.indexOf(x)+'"><div class="bag">'+(x.so?'<span class="so">SOLD OUT</span>':'')+'<i><small>CAFÉ GIAN</small><b>'+x.n+'</b><small>'+(x.r||'ICE COFFEE')+'</small></i></div><div class="t"><h3>'+title(x)+'</h3><p class="d">'+x.d+'</p><div class="meta"><span class="price">'+yen(x.p)+'</span>'+dots(x.lv)+'</div></div></button>').join(''):'<p class="empty">条件に合う商品がありません。</p>';
+}
+document.querySelector('.filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st[b.dataset.k]=b.dataset.v;chips();render()});
+const dlg=document.getElementById('dlg');
+document.getElementById('grid').addEventListener('click',e=>{const b=e.target.closest('.item');if(!b)return;const x=P[b.dataset.i];
+document.getElementById('dlBody').innerHTML='<button class="x" type="button" aria-label="閉じる">×</button><p class="en" style="color:var(--brass);margin:0">'+(x.r?'Specialty Coffee・100g':'Liquid Coffee')+'</p><h3>'+x.n+(x.r?'（'+x.r+'）':'')+'</h3><p style="display:flex;gap:16px;align-items:center;margin:0 0 12px"><span class="price" style="font-size:28px">'+yen(x.p)+'</span>'+dots(x.lv)+'</p><p style="margin:0">'+x.d+'</p>'+(x.f?'<h4 style="font-family:Shippori Mincho,serif;color:var(--brass);margin:20px 0 4px">農園について</h4><p style="margin:0;font-size:14px;color:#4a3f37">'+farm[x.f]+'</p>':'')+'<div class="tags">'+x.tags.concat(x.r?[x.r]:[]).map(t=>'<span>#'+t+'</span>').join('')+'</div>'+(x.so?'<p style="color:#8a3a2a;font-weight:700;margin:0">現在売り切れです</p>':'<a class="btn" href="'+B+x.id+'">購入ページへ</a>');
+dlg.showModal()});
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.x'))dlg.close()});
+chips();render();
+
+const W=[['火','グァテマラフロレンシア','650'],['火','モカバニーマタル','680'],['水','コロンビア（中・深煎り）','650'],['木','マンデリン（浅・深煎り）','650'],['金','ブラジルトミオフクダ（浅・中煎り）','650'],['土','キリマンモンジュールAA','650'],['日','パンタノ14の羊（中・深煎り）','650'],['毎月20日','ブルーマウンテンNo.1','880']];
+document.getElementById('week').innerHTML=W.map(w=>'<div class="day"><b>'+w[0]+'</b><p>'+w[1]+'</p><span>通常 '+w[2]+'円 → 580円</span></div>').join('');
+
+const shop=(n,a,t)=>'<div class="shop"><h3>'+n+'</h3><p>'+a+'</p><p><a href="tel:'+t.replace(/-/g,'')+'">'+t+'</a></p></div>';
+document.getElementById('indep').innerHTML=[['About a coffee','大阪府枚方市宮之阪1丁目9-32','072-898-5117'],['kawakami coffee roaster','大阪府吹田市山田東4丁目11-15','06-7493-3083'],['ノキマ堂珈琲','兵庫県神戸市東灘区森南町1丁目6-13','078-777-3303'],['にしの小舎','滋賀県蒲生郡竜王町駕輿丁87','090-6981-0842'],['tomaru coffee','京都府京都市北区紫野西御所田町10-6','080-8328-7809']].map(s=>shop(...s)).join('');
+document.getElementById('train').innerHTML=[['ムムの森','兵庫県朝来市和田山町白井1294番地','079-670-2240'],['ハルコーヒー','大阪府大阪市旭区千林2丁目12-25','06-6978-4477']].map(s=>shop(...s)).join('');
+
+const views=['about','shop','menu','support','contact'];
+function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'about';
+document.querySelectorAll('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
+document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+v));
+document.title=({about:'季庵とは',shop:'オンラインショップ',menu:'店舗・メニュー',support:'出店支援',contact:'お問合せ'})[v]+' | Café 季庵';
+window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
